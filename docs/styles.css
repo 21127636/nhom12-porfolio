@@ -1,0 +1,340 @@
+/* =========================================================
+   1. BIẾN (custom properties)
+   Gom màu và khoảng cách về một chỗ: muốn đổi màu chủ đạo
+   thì sửa một dòng thay vì tìm khắp file.
+   ========================================================= */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-alt: #f3f6f5;
+  --color-text: #1d2b28;
+  --color-muted: #52635f;
+  --color-primary: #0b5d4b;      /* đủ tương phản với nền trắng (> 4.5:1) */
+  --color-primary-soft: #dcefe9;
+  --color-border: #d5dfdc;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+
+  --radius: 12px;
+  --max-width: 64rem;            /* giới hạn độ rộng để dòng chữ không quá dài trên màn hình lớn */
+
+  /* System font: không phải tải font từ Internet → ít request hơn, chạy cả khi offline */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* =========================================================
+   2. RESET TỐI THIỂU
+   ========================================================= */
+/* border-box: width tính luôn padding + border.
+   Mặc định (content-box) thì width: 100% + padding sẽ tràn ra ngoài. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 var(--space-1);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+/* Viền focus rõ ràng khi dùng bàn phím. :focus-visible chỉ hiện khi
+   điều hướng bằng phím, bấm chuột thì không hiện → không xấu mà vẫn truy cập được. */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   3. LAYOUT DÙNG CHUNG
+   ========================================================= */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;            /* căn giữa */
+  padding-inline: var(--space-2); /* chừa lề hai bên trên điện thoại */
+}
+
+.section {
+  padding-block: var(--space-4);
+}
+
+.section-alt {
+  background: var(--color-bg-alt);
+}
+
+.section-intro {
+  color: var(--color-muted);
+  margin: 0 0 var(--space-3);
+}
+
+/* Skip link: ẩn ngoài màn hình, chỉ hiện khi được focus bằng Tab.
+   Không dùng display:none vì như vậy bàn phím cũng không tới được. */
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -3rem;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: var(--space-1);
+}
+
+/* =========================================================
+   4. HEADER & NAV — Flexbox
+   Flexbox hợp với bố cục MỘT CHIỀU (một hàng: logo ... menu).
+   flex-wrap: nếu màn hình quá hẹp, menu tự xuống dòng,
+   không cần breakpoint.
+   ========================================================= */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: var(--space-1) 0;  /* tăng vùng bấm cho ngón tay */
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-list a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   5. HERO
+   clamp(min, ưu tiên, max): cỡ chữ co giãn theo chiều rộng
+   màn hình mà không cần viết media query.
+   ========================================================= */
+.hero {
+  padding-block: var(--space-4);
+  background: var(--color-primary-soft);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+}
+
+.lead {
+  max-width: 40rem;           /* khoảng 65–75 ký tự mỗi dòng: dễ đọc nhất */
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   6. THẺ THÀNH VIÊN — Grid
+   Grid hợp với bố cục HAI CHIỀU (hàng × cột).
+   repeat(auto-fill, minmax(16rem, 1fr)) nghĩa là:
+   "xếp bao nhiêu cột cũng được, miễn mỗi cột rộng ít nhất 16rem".
+   → điện thoại: 1 cột, tablet: 2 cột, laptop: 3 cột,
+     tự động, không cần breakpoint.
+   ========================================================= */
+.member-list {
+  display: grid;
+  /* auto-fill (không phải auto-fit): giữ cả các cột trống, nên khi nhóm chỉ có
+     1 thành viên, thẻ vẫn rộng bằng 1 cột thay vì bị kéo dài hết chiều ngang. */
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* SỬA LỖI: mặc định Grid kéo mọi ô trong một hàng cao bằng ô cao nhất (stretch).
+     Khi mở chi tiết một thẻ, hai thẻ bên cạnh bị kéo cao theo và trống trơn.
+     align-items: start → mỗi thẻ chỉ cao vừa nội dung của nó. */
+  align-items: start;
+}
+
+/* Box model trực quan: content → padding → border → (margin = khoảng cách giữa thẻ, ở đây dùng gap) */
+.member-card {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;         /* căn giữa chữ cái cả ngang lẫn dọc */
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.member-name {
+  font-size: 1.25rem;
+}
+
+.member-role {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+}
+
+.toggle-details {
+  padding: var(--space-1) var(--space-2);
+  min-height: 2.75rem;          /* vùng chạm ≥ 44px theo khuyến nghị cho màn hình cảm ứng */
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;                /* button mặc định không kế thừa font của trang */
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-details:hover,
+.toggle-details[aria-expanded="true"] {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Style theo aria-expanded thay vì thêm class "open":
+   trạng thái chỉ lưu ở MỘT chỗ, vừa cho CSS vừa cho trình đọc màn hình. */
+
+.member-details {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--color-border);
+}
+
+.member-details dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;   /* cột nhãn vừa khít, cột giá trị chiếm phần còn lại */
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+}
+
+.member-details dt {
+  font-weight: 600;
+}
+
+.member-details dd {
+  margin: 0;
+}
+
+/* =========================================================
+   7. KỸ NĂNG
+   ========================================================= */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3);
+}
+
+.skill-group {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.skill-group h3 {
+  font-size: 1.125rem;
+  margin-bottom: var(--space-2);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;              /* tag tự xuống dòng khi hết chỗ */
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;         /* bo tròn hẳn hai đầu */
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* =========================================================
+   8. FOOTER
+   ========================================================= */
+.site-footer {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* =========================================================
+   9. BREAKPOINT DUY NHẤT
+   Phần lớn responsive đã do Grid auto-fit, flex-wrap và clamp lo.
+   Chỉ thêm breakpoint khi NỘI DUNG cần: trên màn hình rộng
+   các section trông chật nên tăng khoảng thở trên dưới.
+   Mobile-first: style mặc định cho màn hẹp, min-width cho màn rộng.
+   ========================================================= */
+@media (min-width: 48em) {
+  .hero {
+    padding-block: 5rem;
+  }
+
+  .section {
+    padding-block: 4rem;
+  }
+}

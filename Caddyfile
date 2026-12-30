@@ -1,0 +1,32 @@
+# =========================================================
+# Caddyfile — phục vụ static site của Nhóm 12 trên máy local
+# Chạy:  caddy run        (đứng trong thư mục chứa file này)
+# Dừng:  Ctrl + C
+# =========================================================
+
+# Site address ":8080" = nhận request HTTP ở cổng 8080.
+# Không ghi "localhost" vì khi gặp tên miền, Caddy sẽ tự bật HTTPS
+# với chứng chỉ nội bộ → trình duyệt cảnh báo, khó quan sát hơn.
+:8080 {
+	# Chỉ nghe trên 127.0.0.1: chỉ máy của mình truy cập được,
+	# máy khác cùng Wi-Fi không vào được, Windows cũng không hỏi mở firewall.
+	bind 127.0.0.1
+
+	# Document root: URL "/" ánh xạ tới thư mục docs/
+	#   GET /           → docs/index.html
+	#   GET /styles.css → docs/styles.css
+	# Đường dẫn tương đối, tính từ thư mục đang đứng khi chạy caddy.
+	root * docs
+
+	# Đọc file trong root và trả về; tự đặt Content-Type theo đuôi file
+	# (.html → text/html, .css → text/css, .js → text/javascript).
+	# File không tồn tại → 404 Not Found.
+	file_server
+
+	# Ghi log mỗi request vào file: bằng chứng phía server,
+	# đối chiếu với tab Network phía browser.
+	log {
+		output file logs/access.log
+		format json
+	}
+}

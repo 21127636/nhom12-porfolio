@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- charset: để tiếng Việt có dấu hiển thị đúng -->
+  <meta charset="UTF-8">
+  <!-- viewport: thiếu dòng này, điện thoại sẽ "giả vờ" màn hình rộng 980px và thu nhỏ cả trang -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhóm 12 — Portfolio môn Phát triển ứng dụng web</title>
+  <meta name="description" content="Giới thiệu thành viên và kỹ năng của Nhóm 12.">
+
+  <!-- Đường dẫn TƯƠNG ĐỐI (styles.css, không phải /styles.css):
+       chạy được cả khi mở file, khi host bằng Caddy và khi lên GitHub Pages (thư mục con). -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- defer: tải song song nhưng chỉ chạy sau khi HTML đã parse xong,
+       nên app.js tìm thấy các nút mà không cần đặt script ở cuối body. -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Skip link: người dùng bàn phím nhấn Tab lần đầu sẽ thấy link này,
+       giúp nhảy thẳng vào nội dung thay vì đi qua menu. -->
+  <a class="skip-link" href="#main">Bỏ qua, tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#main">Nhóm 12</a>
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a href="#members">Thành viên</a></li>
+          <li><a href="#skills">Kỹ năng</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Mỗi trang chỉ có MỘT h1: tên/chủ đề của trang. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow">CSC13008 · Phát triển ứng dụng web</p>
+        <h1 id="hero-title">Nhóm 12</h1>
+        <p class="lead">
+          Nhóm một thành viên, học cách xây dựng ứng dụng web từ nền tảng:
+          HTML cho cấu trúc, CSS cho trình bày và JavaScript cho hành vi.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Thành viên -->
+    <section id="members" class="section" aria-labelledby="members-title">
+      <div class="container">
+        <h2 id="members-title">Thành viên</h2>
+        <p class="section-intro">Bấm “Xem chi tiết” để biết thêm thông tin.</p>
+
+        <!-- Danh sách thành viên là một DANH SÁCH thật → dùng ul/li.
+             Trình đọc màn hình sẽ đọc "danh sách, 1 mục";
+             thêm thành viên chỉ cần thêm một <li>. -->
+        <ul class="member-list">
+          <li>
+            <article class="member-card">
+              <div class="avatar" aria-hidden="true">L</div>
+              <h3 class="member-name">Tăng Kim Lân</h3>
+              <p class="member-role">Thực hiện toàn bộ · HTML, CSS, JavaScript</p>
+
+              <!-- Nút có sẵn thuộc tính hidden: nếu JavaScript không chạy, nút không hiện
+                   và phần chi tiết vẫn đọc được (progressive enhancement). app.js sẽ bật nút lên. -->
+              <button type="button" class="toggle-details"
+                      aria-expanded="true" aria-controls="details-1" hidden>
+                Ẩn chi tiết
+              </button>
+
+              <div class="member-details" id="details-1">
+                <!-- dl = cặp "nhãn – giá trị", đúng nghĩa hơn là nhiều thẻ p -->
+                <dl>
+                  <dt>MSSV</dt>
+                  <dd>21127636</dd>
+                  <dt>Phụ trách</dt>
+                  <dd>Nội dung, HTML semantic, CSS responsive, interaction và kiểm thử</dd>
+                  <dt>Quan tâm</dt>
+                  <dd>Phát triển web (frontend và backend)</dd>
+                </dl>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Kỹ năng -->
+    <section id="skills" class="section section-alt" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 id="skills-title">Kỹ năng &amp; mối quan tâm</h2>
+        <p class="section-intro">Những gì nhóm đã biết và đang học trong môn này.</p>
+
+        <div class="skill-grid">
+          <article class="skill-group">
+            <h3>Đã làm được</h3>
+            <ul class="tag-list">
+              <li>HTML semantic</li>
+              <li>CSS Flexbox &amp; Grid</li>
+              <li>Responsive design</li>
+              <li>Git &amp; GitHub</li>
+            </ul>
+          </article>
+
+          <article class="skill-group">
+            <h3>Đang học</h3>
+            <ul class="tag-list">
+              <li>JavaScript &amp; DOM</li>
+              <li>HTTP &amp; web server</li>
+              <li>DevTools Network</li>
+            </ul>
+          </article>
+
+          <article class="skill-group">
+            <h3>Muốn tìm hiểu</h3>
+            <ul class="tag-list">
+              <li>SSR &amp; CSR</li>
+              <li>REST API</li>
+              <li>Deploy lên cloud</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Nhóm 12 · Môn Phát triển ứng dụng web, FIT@HCMUS</p>
+    </div>
+  </footer>
+</body>
+</html>
