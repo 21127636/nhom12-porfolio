@@ -5,8 +5,7 @@
 Host static site của Block 1 ở hai môi trường:
 
 1. **Local:** Caddy trên máy cá nhân, `http://localhost:8080`
-2. **Public:** GitHub Pages, `https://<username>.github.io/<repo>/` *(điền link thật)*
-
+2. **Public:** GitHub Pages, https://github.com/21127636/nhom12-porfolio/
 ## 1. Cấu trúc thư mục
 
 ```
