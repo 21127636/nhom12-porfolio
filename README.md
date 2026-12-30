@@ -75,18 +75,16 @@ Chỉ thư mục `docs/` được công khai; `Caddyfile` và `README.md` vẫn 
 
 ## 5. Minh chứng (lưu trong `evidence/`)
 
-**Local**
-- [ ] `local-site.png`: trang mở ở `http://localhost:8080`, thấy rõ thanh địa chỉ
-- [ ] `local-network.png`: F12 → Network → tick **Disable cache** → `Ctrl + Shift + R`; thấy document, CSS, JS đều 200
-- [ ] `local-404.png`: mở `http://localhost:8080/khong-co.png`, Network hiện 404
-- [ ] `local-log.png`: nội dung `logs/access.log` có các request trên (status 200 và 404)
-- [ ] `local-terminal.png`: cửa sổ PowerShell đang chạy Caddy
+**Local (Caddy, http://localhost:8080)**
+- [x] `local_site.png`: trang mở ở `http://localhost:8080`
+- [x] `local_network.png`: Network (Disable cache, Ctrl + Shift + R): document, CSS, JS đều 200
+- [x] `local_404.png`: `http://localhost:8080/khong-co.png` trả 404
+- [x] `local_log.png`: `logs/access.log` có các request status 200 và 404
+- [x] `local_terminal.png`: PowerShell đang chạy Caddy
 
-**Public**
-- [ ] `public-site.png`: trang chạy ở link `https://...github.io/...`
-- [ ] `public-network.png`: Network của bản public, các file đều 200
-- [ ] `public-404.png`: một URL sai trên GitHub Pages trả 404
-- [ ] `public-mobile.png`: mở link trên điện thoại (chứng minh ai cũng truy cập được)
+**Public (GitHub Pages, https://21127636.github.io/nhom12-porfolio/)**
+- [x] `public_site.png`: trang chạy trên GitHub Pages
+- [x] `public_network.png`: Network của bản public, `index`, `styles.css`, `app.js` đều 200
 
 ## 6. Giải thích một cặp request/response đã quan sát
 
