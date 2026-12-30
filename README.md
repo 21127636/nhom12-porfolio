@@ -88,17 +88,18 @@ Chỉ thư mục `docs/` được công khai; `Caddyfile` và `README.md` vẫn 
 
 ## 6. Giải thích một cặp request/response đã quan sát
 
-*(Điền theo số liệu thật trong tab Network trên máy mình.)*
-
 **Request:** `GET http://localhost:8080/styles.css`
-- **Initiator:** `index.html`, dòng `<link rel="stylesheet" href="styles.css">`. Browser đọc HTML, gặp thẻ link nên gửi thêm request này.
+- **Initiator:** `index.html` dòng 13, thẻ `<link rel="stylesheet" href="styles.css">`. Browser đọc HTML, gặp thẻ link nên gửi thêm request này.
+- Header gửi đi có `Referer: http://localhost:8080/` (trang đã yêu cầu file) và `Sec-Fetch-Dest: style`.
 
 **Response:** `200 OK`
 - `Content-Type: text/css; charset=utf-8` → browser hiểu body là CSS và áp dụng cho trang.
-- `Server: Caddy` → response đến từ web server Caddy đang chạy trên máy.
-- Body là nội dung file `docs/styles.css`.
+- `Content-Length: 9245` → đúng bằng kích thước file `docs/styles.css`.
+- `Server: Caddy` → response đến từ web server Caddy chạy trên máy.
 
-**Đối chiếu phía server:** dòng tương ứng trong `logs/access.log` có `"uri":"/styles.css"` và `"status":200`.
+**Đối chiếu phía server:** dòng tương ứng trong `logs/access.log` có `"uri":"/styles.css"`, `"status":200`, `"size":9245`.
+
+**Hai request 404 không do trang gửi:** `/favicon.ico` (browser tự hỏi icon cho tab) và `/.well-known/appspecific/com.chrome.devtools.json` (Chrome DevTools tự hỏi khi mở F12). Cả hai đều không có file nên Caddy trả 404.
 
 ## 7. Lỗi thường gặp đã kiểm tra
 
